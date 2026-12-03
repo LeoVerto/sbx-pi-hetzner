@@ -1,4 +1,4 @@
-name: Publish Docker image
+name: Publish kit image
 
 on:
   push:
@@ -37,14 +37,14 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
             type=semver,pattern={{version}}
 
-      - name: Build and push
+      - name: Build and push kit
+        # v3 kits are built with the kit descriptor as the build file:
+        # the `# syntax=docker/sandbox-kit:3` frontend packages the
+        # descriptor plus pi-hetzner.dockerfile into a proper kit image.
         uses: docker/build-push-action@v6
         with:
           context: .
-          file: pi-hetzner.dockerfile
+          file: pi-hetzner.yaml
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
