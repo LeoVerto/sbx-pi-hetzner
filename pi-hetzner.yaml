@@ -1,0 +1,35 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+kind: mixin
+displayName: Pi Hetzner Models
+description: Sets up Hetzner Cloud models for Pi
+
+# Run after the pi workload's own install hooks (which create ~/.pi/agent).
+requires: [pi]
+
+capabilities:
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      runtime:
+        allow:
+          - inference.hetzner.com:443
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: install -m 0600 /usr/local/share/pi-models/models.json /home/agent/.pi/agent/models.json
+          user: agent
+          description: Install custom Pi models.json
+
+  - type: com.docker.sandbox/credential@1
+    name: Hetzner Token
+    config:
+      service: hetzner
+      phase: runtime
+      apiKey:
+        name: HETZNER_INFERENCE_TOKEN
+        proxyManaged: true
+        inject:
+          - domain: inference.hetzner.com
+            header: Authorization
+            format: "Bearer %s"
