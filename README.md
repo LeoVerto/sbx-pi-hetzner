@@ -1,6 +1,21 @@
 # sbx-pi-hetzner
 Docker Sandboxes v3 mixin for adding Hetzner's models to Pi.
 
+## Usage
+
+Store your Hetzner inference token on the host before you create the
+sandbox, because the credential is bound at creation:
+
+```
+sbx secret set hetzner
+```
+
+Then run the pi workload with this mixin on top:
+
+```
+sbx run sbx/pi:latest --kit docker.io/LeoVerto/sbx-pi-hetzner:latest
+```
+
 ## Models
 
 | pi model | Context | Images | Reasoning levels | € per 1M tokens (in / cached / out) |
@@ -10,22 +25,6 @@ Docker Sandboxes v3 mixin for adding Hetzner's models to Pi.
 | `hetzner/Aleph-Alpha/Kolibri-1` | 262,144 | no | off (`none`) to max | 0.07 / 0.018 / 0.28 |
 
 Prices excluding VAT.
-
-## Usage
-
-Store your Hetzner inference token on the host before you create the
-sandbox, because the credential is bound at creation:
-
-```console
-sbx secret set hetzner
-```
-
-Then run the pi workload with this mixin on top:
-
-```
-sbx run sbx/pi:latest --kit docker.io/LeoVerto/sbx-pi-hetzner:latest
-
-```
 
 ## References
 
