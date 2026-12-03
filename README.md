@@ -13,7 +13,7 @@ sbx secret set hetzner
 Then run the pi workload with this mixin on top:
 
 ```
-sbx run sbx/pi:latest --kit docker.io/LeoVerto/sbx-pi-hetzner:latest
+sbx run sbx/pi:latest --kit docker.io/leoverto/sbx-pi-hetzner:latest --kit-arg pi.model=hetzner/zai-org/GLM-5.3-Flash
 ```
 
 ## Models
