@@ -19,7 +19,7 @@
             "high": "high", "xhigh": null, "max": "max"
           },
           "contextWindow": 1048576,
-          "maxTokens": 131072,
+          "maxTokens": 65536,
           "cost": { "input": 0.1, "output": 0.4, "cacheRead": 0.025, "cacheWrite": 0 }
         },
         {
@@ -32,7 +32,7 @@
             "high": "high", "xhigh": null, "max": "max"
           },
           "contextWindow": 1048576,
-          "maxTokens": 131072,
+          "maxTokens": 65536,
           "cost": { "input": 0.63, "output": 2.52, "cacheRead": 0.158, "cacheWrite": 0 }
         },
         {
