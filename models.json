@@ -36,6 +36,19 @@
           "cost": { "input": 0.63, "output": 2.52, "cacheRead": 0.158, "cacheWrite": 0 }
         },
         {
+          "id": "Qwen/Qwen4-35B-A3B",
+          "name": "Qwen4 35B",
+          "reasoning": true,
+          "input": ["text", "image"],
+          "thinkingLevelMap": {
+            "off": "none", "minimal": null, "low": "low", "medium": null,
+            "high": "high", "xhigh": "xhigh", "max": null
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 65536,
+          "cost": { "input": 0.055, "output": 0.33, "cacheRead": 0.01, "cacheWrite": 0 }
+        }
+        {
           "id": "Aleph-Alpha/Bienenelfe-1",
           "name": "Bienenelfe 1",
           "reasoning": true,
