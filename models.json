@@ -36,8 +36,8 @@
           "cost": { "input": 0.63, "output": 2.52, "cacheRead": 0.158, "cacheWrite": 0 }
         },
         {
-          "id": "Aleph-Alpha/Kolibri-1",
-          "name": "Kolibri 1",
+          "id": "Aleph-Alpha/Bienenelfe-1",
+          "name": "Bienenelfe 1",
           "reasoning": true,
           "input": ["text"],
           "thinkingLevelMap": {
