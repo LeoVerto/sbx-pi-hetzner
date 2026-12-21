@@ -22,7 +22,8 @@ sbx run sbx/pi:latest --kit docker.io/leoverto/sbx-pi-hetzner:latest --kit-arg p
 |---|---|---|---|---|
 | `hetzner/zai-org/GLM-5.3-Flash` | 1,048,576 | yes | low, high, max | 0.10 / 0.025 / 0.40 |
 | `hetzner/zai-org/GLM-5.3` | 1,048,576 | no | low, high, max | 0.63 / 0.158 / 2.52 |
-| `hetzner/Aleph-Alpha/Kolibri-1` | 262,144 | no | off (`none`) to max | 0.07 / 0.018 / 0.28 |
+| `hetzner/Qwen/Qwen4-35B-A3B` | 1,048,576 | yes | off (`none`), low, high, xhigh | 0.055 / 0.01 / 0.33 |
+| `hetzner/Aleph-Alpha/Bienenelfe-1` | 262,144 | no | off (`none`) to max | 0.07 / 0.018 / 0.28 |
 
 Prices excluding VAT.
 
