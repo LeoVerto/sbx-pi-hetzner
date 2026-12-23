@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write      # request the Sigstore signing certificate
+      attestations: write  # store the attestation on GitHub
 
     steps:
       - name: Checkout
@@ -38,6 +40,7 @@ jobs:
             type=semver,pattern={{version}}
 
       - name: Build and push kit
+        id: build
         # v3 kits are built with the kit descriptor as the build file:
         # the `# syntax=docker/sandbox-kit:3` frontend packages the
         # descriptor plus pi-hetzner.dockerfile into a proper kit image.
@@ -47,7 +50,17 @@ jobs:
           file: pi-hetzner.yaml
           platforms: linux/amd64,linux/arm64
           push: true
+          provenance: mode=max
           tags: ${{ steps.meta.outputs.tags }}
+
+      - name: Attest build provenance
+        uses: actions/attest@v4
+        with:
+          subject-name: docker.io/${{ env.IMAGE_NAME }}
+          subject-digest: ${{ steps.build.outputs.digest }}
+          push-to-registry: true
+          # Storage records only work for organization-owned repositories.
+          create-storage-record: false
 
       - name: Update Docker Hub description
         uses: peter-evans/dockerhub-description@v5

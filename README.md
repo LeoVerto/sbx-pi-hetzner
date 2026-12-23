@@ -27,6 +27,15 @@ sbx run sbx/pi:latest --kit docker.io/leoverto/sbx-pi-hetzner:latest --kit-arg p
 
 Prices excluding VAT.
 
+## Verifying the image
+
+Images are published with signed [build provenance](https://docs.github.com/en/actions/concepts/security/artifact-attestations).
+Check that an image was built by this repository's workflow with:
+
+```
+gh attestation verify oci://docker.io/leoverto/sbx-pi-hetzner:latest --repo LeoVerto/sbx-pi-hetzner
+```
+
 ## References
 
 - [Hetzner: Models and licenses](https://docs.hetzner.com/ai/inference-api/models/models-and-licences/)
